@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Management</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            margin: 30px;
+        }
+
+        .container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .box {
+            width: 50%;
+            padding: 15px;
+            border: 1px solid gray;
+        }
+
+        input, select {
+            width: 95%;
+            padding: 10px;
+            margin: 5px 0;
+        }
+
+        button {
+            background-color: green;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        .edit {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Student Table -->
+    <div class="box">
+        <h2>Student List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Gender</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+    </div>
+
+    <!-- Edit Student -->
+    <div class="box">
+        <h2>Edit Student</h2>
+
+        <input type="text" id="id" placeholder="Student ID" readonly>
+
+        <input type="text" id="name" placeholder="Student Name">
+
+        <input type="number" id="age" placeholder="Student Age">
+
+        <select id="gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+        </select>
+
+        <button onclick="updateStudent()">Update Student</button>
+    </div>
+
+</div>
+
+<script>
+
+// Student Data
+let students = [
+    {id: 1, name: "sok", age: 20, gender: "Male"},
+    {id: 2, name: "maly", age: 25, gender: "Female"}
+];
+
+// Display Student
+function displayStudents() {
+
+    let table = document.getElementById("studentTable");
+
+    table.innerHTML = "";
+
+    students.forEach(student => {
+
+        table.innerHTML += `
+            <tr>
+                <td>${student.id}</td>
+                <td>${student.name}</td>
+                <td>${student.age}</td>
+                <td>${student.gender}</td>
+                <td>
+                    <button class="edit"
+                    onclick="editStudent(${student.id})">
+                    ✏️
+                    </button>
+                </td>
+            </tr>
+        `;
+
+    });
+}
+
+// Edit Student
+function editStudent(id) {
+
+    let student = students.find(s => s.id === id);
+
+    document.getElementById("id").value = student.id;
+    document.getElementById("name").value = student.name;
+    document.getElementById("age").value = student.age;
+    document.getElementById("gender").value = student.gender;
+
+}
+
+// Update Student
+function updateStudent() {
+
+    let id = Number(document.getElementById("id").value);
+
+    let student = students.find(s => s.id === id);
+
+    if (!student) {
+        alert("Please select a student first!");
+        return;
+    }
+
+    student.name = document.getElementById("name").value;
+    student.age = document.getElementById("age").value;
+    student.gender = document.getElementById("gender").value;
+
+    displayStudents();
+
+    alert("Student Updated Successfully!");
+
+}
+
+// Run Program
+displayStudents();
+
+</script>
+
+</body>
+</html>
